@@ -1,0 +1,244 @@
+.section {
+  padding: 100px 24px 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header { text-align: center; margin-bottom: 40px; }
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.title { font-family: var(--font-display); font-size: 36px; font-weight: 400; color: var(--text-primary); margin-bottom: 10px; }
+.desc { font-size: 15px; color: var(--text-secondary); }
+
+/* Period */
+.periodSelector {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.periodLabel { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+.yearSelect {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.monthGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.monthBtn {
+  padding: 5px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.monthBtn.hasData { color: var(--text-secondary); border-color: rgba(255,255,255,0.1); }
+.monthBtn.hasData::after { content: ''; position: absolute; top: 4px; right: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
+.monthBtn:hover { color: var(--text-primary); border-color: rgba(255,255,255,0.2); }
+.monthBtn.activeMonth { background: var(--gold-glow); border-color: var(--gold); color: var(--gold-light); font-weight: 500; }
+
+/* KPIs */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+}
+
+.kpi.kpiGold { border-color: var(--border-gold); background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, var(--ink-2) 100%); }
+.kpi.kpiBlue { border-color: rgba(107,159,228,0.25); background: linear-gradient(135deg, rgba(107,159,228,0.06) 0%, var(--ink-2) 100%); }
+
+.kpiValue { font-size: 28px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.kpi.kpiGold .kpiValue { color: var(--gold-light); }
+.kpi.kpiBlue .kpiValue { color: #6b9fe4; }
+.kpiLabel { font-size: 12.5px; color: var(--text-secondary); }
+
+/* Charts */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.chartCard {
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.chartTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+
+.noData {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Bar charts */
+.statusBars, .districtBars { display: flex; flex-direction: column; gap: 12px; }
+
+.barRow { display: flex; align-items: center; gap: 10px; }
+
+.barLabel { font-size: 12.5px; color: var(--text-secondary); min-width: 90px; }
+
+.barTrack { flex: 1; height: 6px; background: var(--ink-4); border-radius: 3px; overflow: hidden; }
+
+.barFill { height: 100%; border-radius: 3px; transition: width 0.5s ease; min-width: 2px; }
+
+.barValue { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); min-width: 20px; text-align: right; }
+
+/* Plan chart */
+.planDonut { display: flex; flex-direction: column; gap: 14px; }
+
+.planRow { display: flex; align-items: center; gap: 8px; }
+
+.planDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.planName { font-size: 12.5px; color: var(--text-secondary); min-width: 70px; }
+
+.planBar { flex: 1; height: 6px; background: var(--ink-4); border-radius: 3px; overflow: hidden; display: block; }
+.planBar span { display: block; height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+.planPct { font-size: 12px; color: var(--text-secondary); min-width: 60px; text-align: right; font-family: var(--font-mono); }
+
+/* Yearly chart */
+.yearChart {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  align-items: end;
+  padding: 8px 0;
+}
+
+.yearCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+
+.yearCol:hover { background: rgba(255,255,255,0.04); }
+.yearCol.yearColActive { background: var(--gold-glow); }
+
+.yearBarWrap {
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.yearBar {
+  width: 100%;
+  background: var(--ink-4);
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+  transition: height 0.4s ease;
+}
+
+.yearColActive .yearBar { background: var(--gold); }
+
+.yearLabel { font-size: 10px; color: var(--text-muted); }
+.yearCount { font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary); }
+
+/* Table */
+.tableWrap {
+  margin-top: 20px;
+  background: var(--ink-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tableTitle {
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tableCount {
+  font-size: 11px;
+  background: var(--gold-glow);
+  color: var(--gold);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; padding: 10px 16px; font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+.table td { padding: 11px 16px; border-bottom: 1px solid var(--border); color: var(--text-primary); }
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.tdMono { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+.tdMuted { color: var(--text-secondary); }
+.tdRevenue { color: var(--success); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.planPill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--gold-glow);
+  color: var(--gold-light);
+  border: 1px solid var(--border-gold);
+}
+
+.statusDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .yearChart { grid-template-columns: repeat(6, 1fr); }
+  .table { font-size: 12px; }
+  .table th, .table td { padding: 8px 10px; }
+}

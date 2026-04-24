@@ -1,0 +1,91 @@
+:root {
+  /* Core palette */
+  --ink: #0a0a0f;
+  --ink-2: #12121a;
+  --ink-3: #1c1c28;
+  --ink-4: #252535;
+  --ink-5: #32324a;
+
+  --gold: #c9a84c;
+  --gold-light: #e2c07a;
+  --gold-dim: rgba(201, 168, 76, 0.15);
+  --gold-glow: rgba(201, 168, 76, 0.08);
+
+  --text-primary: #f0ede8;
+  --text-secondary: #9996aa;
+  --text-muted: #5a5870;
+
+  --success: #4caf88;
+  --success-bg: rgba(76, 175, 136, 0.1);
+  --danger: #e05555;
+  --danger-bg: rgba(224, 85, 85, 0.1);
+  --info: #6b9fe4;
+  --info-bg: rgba(107, 159, 228, 0.1);
+  --warning: #e0aa45;
+  --warning-bg: rgba(224, 170, 69, 0.1);
+
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(201, 168, 76, 0.3);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --radius: 8px;
+  --radius-lg: 14px;
+  --transition: 0.2s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse 800px 600px at 20% 10%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 80% 80%, rgba(107,159,228,0.03) 0%, transparent 60%);
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--ink-2); }
+::-webkit-scrollbar-thumb { background: var(--ink-5); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Global button base */
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* Global input base */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--ink-3);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+select option { background: var(--ink-3); }
+
+/* Utility */
+.sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
